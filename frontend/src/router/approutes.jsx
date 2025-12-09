@@ -82,6 +82,8 @@ export const AppRoutes = () => {
         <Route path="/inventory" element={ <ProtectedRoute allowedRole="centerHead"> <PanchakarmaInventory/> </ProtectedRoute>} />
 
         <Route path="/doctor-dashboard" element={ <DoctorProtectedRoute allowedRole="doctor"> <DocDashMain/></DoctorProtectedRoute> }/>
+        <Route path="/doctor/appointments" element={<DoctorProtectedRoute allowedRole="doctor"><DocDashMain activeTab="appointments" /></DoctorProtectedRoute>}/>
+        
         <Route path="/nfc-card-at-ayursutra" element={<NFC/>}/>
 
   
