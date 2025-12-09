@@ -13,6 +13,10 @@ import { Link, useNavigate } from "react-router-dom";
 
 
 
+import { handleDownloadExcel } from "./DownloadUtils";
+
+
+
 import {
   ResponsiveContainer,
   BarChart,
@@ -1923,154 +1927,182 @@ if (activeTab === "settings") {
       </header> */}
 
         <header className="flex-shrink-0 bg-white border-b border-emerald-100">
-          {/* top thin strip (optional) */}
+  {/* main admin navbar */}
+  <div className="flex items-center justify-between px-4 py-2.5 md:px-6 lg:px-8">
+    {/* LEFT: logo + title */}
+    <div className="flex items-center gap-3">
+      <div className="flex items-center">
+        <img
+          src="https://res.cloudinary.com/dlty7hjfx/image/upload/v1764684761/Gemini_Generated_Image_97y8ep97y8ep97y8_n6yxoh.png"
+          alt="AyurSutra"
+          className="h-7"
+        />
+        <span className="mx-2 text-gray-300 hidden sm:inline">|</span>
+        <span className="hidden sm:block text-lg font-semibold tracking-wide text-slate-600">
+          प्रधानाधिकारी
+        </span>
+      </div>
+    </div>
 
-          {/* main admin navbar */}
-          <div className="flex items-center justify-between px-4 py-2.5 md:px-6 lg:px-8">
-            {/* LEFT: logo + title */}
-            <div className="flex items-center gap-3">
-              <div className="flex items-center">
-                <img
-                  src="https://res.cloudinary.com/dlty7hjfx/image/upload/v1764684761/Gemini_Generated_Image_97y8ep97y8ep97y8_n6yxoh.png"
-                  alt="AyurSutra"
-                  className="h-7"
-                />
-                <span className="mx-2 text-gray-300 hidden sm:inline">|</span>
-                <span className="hidden sm:block text-lg font-semibold tracking-wide text-slate-600">
-                  प्रधानाधिकारी
-                </span>
-              </div>
-            </div>
+    {/* CENTER: simple admin menu (frontend only) */}
+    <div className="hidden lg:flex items-center gap-6 text-xs font-medium text-slate-700">
+      <button
+        type="button"
+        className={`pb-1 border-b-2 ${
+          activeTab === "overview"
+            ? "border-[#1E4B3C] text-[#1E4B3C]"
+            : "border-transparent hover:text-emerald-800"
+        }`}
+        onClick={() => setActiveTab("overview")}
+      >
+        Overview
+      </button>
+      <button
+        type="button"
+        className={`pb-1 border-b-2 ${
+          activeTab === "centers"
+            ? "border-[#1E4B3C] text-[#1E4B3C]"
+            : "border-transparent hover:text-emerald-800"
+        }`}
+        onClick={() => setActiveTab("centers")}
+      >
+        Centers
+      </button>
+      <button
+        type="button"
+        className={`pb-1 border-b-2 ${
+          activeTab === "practitioners"
+            ? "border-[#1E4B3C] text-[#1E4B3C]"
+            : "border-transparent hover:text-emerald-800"
+        }`}
+        onClick={() => setActiveTab("practitioners")}
+      >
+        Practitioners
+      </button>
+      <button
+        type="button"
+        className={`pb-1 border-b-2 ${
+          activeTab === "reports"
+            ? "border-[#1E4B3C] text-[#1E4B3C]"
+            : "border-transparent hover:text-emerald-800"
+        }`}
+        onClick={() => setActiveTab("reports")}
+      >
+        Reports
+      </button>
+    </div>
 
-            {/* CENTER: simple admin menu (frontend only) */}
-            <div className="hidden lg:flex items-center gap-6 text-xs font-medium text-slate-700">
-              <button
-                type="button"
-                className={`pb-1 border-b-2 ${
-                  activeTab === "overview"
-                    ? "border-[#1E4B3C] text-[#1E4B3C]"
-                    : "border-transparent hover:text-emerald-800"
-                }`}
-                onClick={() => setActiveTab("overview")}
-              >
-                Overview
-              </button>
-              <button
-                type="button"
-                className={`pb-1 border-b-2 ${
-                  activeTab === "centers"
-                    ? "border-[#1E4B3C] text-[#1E4B3C]"
-                    : "border-transparent hover:text-emerald-800"
-                }`}
-                onClick={() => setActiveTab("centers")}
-              >
-                Centers
-              </button>
-              <button
-                type="button"
-                className={`pb-1 border-b-2 ${
-                  activeTab === "practitioners"
-                    ? "border-[#1E4B3C] text-[#1E4B3C]"
-                    : "border-transparent hover:text-emerald-800"
-                }`}
-                onClick={() => setActiveTab("practitioners")}
-              >
-                Practitioners
-              </button>
-              <button
-                type="button"
-                className={`pb-1 border-b-2 ${
-                  activeTab === "reports"
-                    ? "border-[#1E4B3C] text-[#1E4B3C]"
-                    : "border-transparent hover:text-emerald-800"
-                }`}
-                onClick={() => setActiveTab("reports")}
-              >
-                Reports
-              </button>
-            </div>
+    {/* RIGHT: download + notifications + profile dropdown */}
+    <div className="flex items-center gap-3 md:gap-4">
+      {/* download complete data */}
+      <button
+        type="button"
+        onClick={() =>
+          handleDownloadExcel(
+            coreCenters,
+            doctors,
+            therapies,
+            centerAppointments,
+            patients
+          )
+        }
+        className="hidden sm:inline-flex items-center gap-2 px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-medium text-sm transition-colors"
+        title="Download complete data snapshot as Excel file"
+      >
+        <svg
+          className="w-4 h-4"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2}
+            d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+          />
+        </svg>
+        <span>Download data</span>
+      </button>
 
-            {/* RIGHT: notifications + profile dropdown */}
-            <div className="flex items-center gap-3 md:gap-4">
-              {/* notifications badge (static) */}
-              <button
-                type="button"
-                className="relative h-9 w-9 rounded-full border border-emerald-100 bg-emerald-50 flex items-center justify-center text-emerald-700 hover:bg-emerald-100 transition-colors"
-              >
-                <Bell size={16} />
-                {unreadCount > 0 && (
-                  <span className="absolute -top-1 -right-1 h-4 w-4 flex items-center justify-center rounded-full bg-red-500 text-[9px] font-bold text-white border-2 border-white">
-                    {unreadCount > 9 ? "9+" : unreadCount}
-                  </span>
-                )}
-              </button>
+      {/* notifications badge (static) */}
+      <button
+        type="button"
+        className="relative h-9 w-9 rounded-full border border-emerald-100 bg-emerald-50 flex items-center justify-center text-emerald-700 hover:bg-emerald-100 transition-colors"
+      >
+        <Bell size={16} />
+        {unreadCount > 0 && (
+          <span className="absolute -top-1 -right-1 h-4 w-4 flex items-center justify-center rounded-full bg-red-500 text-[9px] font-bold text-white border-2 border-white">
+            {unreadCount > 9 ? "9+" : unreadCount}
+          </span>
+        )}
+      </button>
 
-              {/* profile dropdown */}
-              <div className="relative">
-                <button
-                  type="button"
-                  onClick={() => setProfileOpen((p) => !p)}
-                  className="flex cursor-pointer items-center gap-2 md:gap-3 px-2 py-1.5 rounded-full hover:bg-slate-50 transition-colors"
-                >
-                  <div className="hidden sm:block text-right">
-                    <p className="text-xs font-semibold text-slate-900">
-                      {userName}
-                    </p>
-                    <p className="text-[11px] text-slate-500">{role}</p>
-                  </div>
-                  {profileImage ? (
-                    <img
-                      src={profileImage}
-                      alt="Profile"
-                      className="h-9 w-9 rounded-full object-cover border border-slate-300"
-                    />
-                  ) : (
-                    <div className="h-9 w-9 rounded-full bg-emerald-100 flex items-center justify-center">
-                      <UserCircle2 size={22} className="text-emerald-700" />
-                    </div>
-                  )}
-                  <svg
-                    className={`w-4 h-4 text-slate-700 transition-transform ${
-                      profileOpen ? "rotate-180" : ""
-                    }`}
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    viewBox="0 0 24 24"
-                  >
-                    <path d="M6 9l6 6 6-6" />
-                  </svg>
-                </button>
-
-                {profileOpen && (
-                  <div className="absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-lg border border-slate-200 py-2 z-50">
-                    <button
-                      type="button"
-                      onClick={() => navigate("/")}
-                      className="w-full flex items-center gap-3 px-4 py-2.5 text-xs text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors"
-                    >
-                      <UserCircle2 size={18} />
-                      <span className="font-medium">Back to main site</span>
-                    </button>
-
-                    <div className="h-px bg-slate-200 my-1" />
-
-                    <button
-                      type="button"
-                      onClick={() =>
-                        console.log("super admin logout (frontend only)")
-                      }
-                      className="w-full flex items-center gap-3 px-4 py-2.5 text-xs text-red-600 hover:bg-red-50 transition-colors"
-                    >
-                      <LogOut size={18} />
-                      <span className="font-medium">Logout</span>
-                    </button>
-                  </div>
-                )}
-              </div>
-            </div>
+      {/* profile dropdown */}
+      <div className="relative">
+        <button
+          type="button"
+          onClick={() => setProfileOpen((p) => !p)}
+          className="flex cursor-pointer items-center gap-2 md:gap-3 px-2 py-1.5 rounded-full hover:bg-slate-50 transition-colors"
+        >
+          <div className="hidden sm:block text-right">
+            <p className="text-xs font-semibold text-slate-900">{userName}</p>
+            <p className="text-[11px] text-slate-500">{role}</p>
           </div>
-        </header>
+          {profileImage ? (
+            <img
+              src={profileImage}
+              alt="Profile"
+              className="h-9 w-9 rounded-full object-cover border border-slate-300"
+            />
+          ) : (
+            <div className="h-9 w-9 rounded-full bg-emerald-100 flex items-center justify-center">
+              <UserCircle2 size={22} className="text-emerald-700" />
+            </div>
+          )}
+          <svg
+            className={`w-4 h-4 text-slate-700 transition-transform ${
+              profileOpen ? "rotate-180" : ""
+            }`}
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            viewBox="0 0 24 24"
+          >
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </button>
+
+        {profileOpen && (
+          <div className="absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-lg border border-slate-200 py-2 z-50">
+            <button
+              type="button"
+              onClick={() => navigate("/")}
+              className="w-full flex items-center gap-3 px-4 py-2.5 text-xs text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors"
+            >
+              <UserCircle2 size={18} />
+              <span className="font-medium">Back to main site</span>
+            </button>
+
+            <div className="h-px bg-slate-200 my-1" />
+
+            <button
+              type="button"
+              onClick={() =>
+                console.log("super admin logout (frontend only)")
+              }
+              className="w-full flex items-center gap-3 px-4 py-2.5 text-xs text-red-600 hover:bg-red-50 transition-colors"
+            >
+              <LogOut size={18} />
+              <span className="font-medium">Logout</span>
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+</header>
+
 
         {/* Scrollable content */}
         <main className="flex-1 overflow-y-auto px-4 sm:px-6 py-6">
